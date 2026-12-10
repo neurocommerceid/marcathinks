@@ -1,0 +1,328 @@
+@import "tailwindcss";
+@import "@splidejs/splide/css/core";
+
+@theme {
+  --font-display: "Oswald", Impact, "Arial Narrow", sans-serif;
+  --font-sans: "Outfit", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --color-marca-blue: #0475fc;
+  --color-marca-red: #eb2b37;
+  --color-surface: #0c0c0c;
+  --color-surface-2: #161618;
+  --color-border-muted: #5e5e5e;
+}
+
+:root {
+  --marca-blue: #0475fc;
+  --marca-red: #eb2b37;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+html {
+  background-color: #000000;
+  color: #ffffff;
+  font-family: var(--font-sans);
+  scroll-behavior: smooth;
+  overflow-x: clip;
+}
+
+body {
+  background-color: #000000;
+  color: #ffffff;
+  overflow-x: clip;
+  margin: 0;
+}
+
+/* Yellow Panther signature fluid condensed heading scale */
+.fluid-heading {
+  font-family: var(--font-display);
+  font-size: clamp(2.15rem, 6.2vw, 5.7rem);
+  line-height: 0.94;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: -0.015em;
+}
+
+.fluid-section-heading {
+  font-family: var(--font-display);
+  font-size: clamp(2.4rem, 6.5vw, 5.75rem);
+  line-height: 0.94;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+/* Container matching Yellow Panther 1376px desktop grid */
+.yp-container {
+  width: 100%;
+  max-width: 1376px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1.25rem;
+  padding-right: 1.25rem;
+}
+
+@media (min-width: 1024px) {
+  .yp-container {
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+}
+
+/* Vertical slot-machine nav link hover roll (exact Yellow Panther .menu-link-hover) */
+.menu-link-roll {
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  height: 26px;
+  overflow: hidden;
+  line-height: 26px;
+}
+
+.menu-link-roll > span {
+  display: block;
+  transition: transform 240ms var(--ease-out);
+  will-change: transform;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .menu-link-roll:hover > span,
+  .group:hover .menu-link-roll > span {
+    transform: translateY(-100%);
+  }
+}
+
+/* Outlined pill CTA matching Yellow Panther button rhythm */
+.yp-pill-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  padding: 0.82rem 1.75rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #ffffff;
+  background-color: transparent;
+  transition:
+    background-color 220ms var(--ease-out),
+    color 220ms var(--ease-out),
+    border-color 220ms var(--ease-out),
+    transform 160ms var(--ease-out);
+  cursor: pointer;
+}
+
+.yp-pill-btn:active {
+  transform: scale(0.97);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .yp-pill-btn:hover {
+    background-color: #ffffff;
+    color: #000000;
+    border-color: #ffffff;
+  }
+  .yp-pill-btn:hover .yp-arrow {
+    transform: translateX(4px);
+  }
+}
+
+.yp-arrow {
+  display: inline-flex;
+  transition: transform 220ms var(--ease-out);
+}
+
+/* Product Card hover dual-accent surface */
+.product-card-blue {
+  background-color: #0c0c0c;
+  border: 1px solid rgba(245, 245, 245, 0.48);
+  transition:
+    border-color 260ms var(--ease-out),
+    transform 260ms var(--ease-out),
+    box-shadow 260ms var(--ease-out);
+}
+
+.product-card-red {
+  background-color: #0c0c0c;
+  border: 1px solid rgba(245, 245, 245, 0.48);
+  transition:
+    border-color 260ms var(--ease-out),
+    transform 260ms var(--ease-out),
+    box-shadow 260ms var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .product-card-blue:hover {
+    border-color: rgba(4, 117, 252, 0.9);
+    transform: translateY(-6px);
+    box-shadow: 0 24px 60px -16px rgba(4, 117, 252, 0.28);
+  }
+  .product-card-red:hover {
+    border-color: rgba(235, 43, 55, 0.9);
+    transform: translateY(-6px);
+    box-shadow: 0 24px 60px -16px rgba(235, 43, 55, 0.28);
+  }
+}
+
+/* Marquee continuous linear animations (GPU composited) */
+@keyframes marquee-left {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes marquee-right {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-marquee-left {
+  display: flex;
+  width: max-content;
+  animation: marquee-left 34s linear infinite;
+  will-change: transform;
+}
+
+.animate-marquee-right {
+  display: flex;
+  width: max-content;
+  animation: marquee-right 38s linear infinite;
+  will-change: transform;
+}
+
+.animate-footer-ticker {
+  display: flex;
+  width: max-content;
+  animation: marquee-left 28s linear infinite;
+  will-change: transform;
+}
+
+.marquee-wrap:hover .animate-marquee-left,
+.marquee-wrap:hover .animate-marquee-right,
+.marquee-wrap:hover .animate-footer-ticker {
+  animation-play-state: paused;
+}
+
+/* Atmospheric organic blobs for CTA section */
+@keyframes blob-drift-blue {
+  0%, 100% {
+    transform: translate3d(-6%, -4%, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(8%, 6%, 0) scale(1.12);
+  }
+}
+
+@keyframes blob-drift-red {
+  0%, 100% {
+    transform: translate3d(6%, 4%, 0) scale(1.04);
+  }
+  50% {
+    transform: translate3d(-8%, -6%, 0) scale(0.94);
+  }
+}
+
+@keyframes spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-blob-blue {
+  animation: blob-drift-blue 14s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-blob-red {
+  animation: blob-drift-red 16s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-spin-slow {
+  animation: spin-slow 16s linear infinite;
+}
+
+/* Subtle film grain noise overlay using inline SVG turbulence */
+.noise-overlay {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 200px 200px;
+}
+
+/* Accordion smooth height grid */
+.accordion-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows 320ms var(--ease-out),
+    opacity 260ms var(--ease-out);
+}
+
+.accordion-panel[data-open="true"] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.accordion-panel > div {
+  overflow: hidden;
+}
+
+/* Scrollbar polish */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #000000;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #2b2b30;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #0475fc;
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-marquee-left,
+  .animate-marquee-right,
+  .animate-footer-ticker,
+  .animate-blob-blue,
+  .animate-blob-red,
+  .animate-spin-slow {
+    animation: none !important;
+  }
+  .menu-link-roll > span,
+  .yp-pill-btn,
+  .product-card-blue,
+  .product-card-red {
+    transition-duration: 0.01ms !important;
+  }
+}
