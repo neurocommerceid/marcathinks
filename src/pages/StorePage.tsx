@@ -123,21 +123,21 @@ export const StorePage: React.FC = () => {
   };
 
   return (
-    <main className="min-h-screen bg-black text-white pt-32 sm:pt-40 pb-24">
+    <main className="min-h-screen bg-white text-[#0A0A0E] pt-32 sm:pt-40 pb-24">
       {/* Header Hero */}
       <section className="yp-container pb-12 sm:pb-16">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8">
           <div>
-            <div className="inline-flex items-center gap-2 rounded-full border border-[#0475FC]/50 bg-[#0475FC]/12 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.16em] text-[#6CB3FF] mb-5">
+            <div className="inline-flex items-center gap-2 rounded-full border border-[#0475FC]/35 bg-[#0475FC]/10 px-4 py-1.5 text-xs font-bold uppercase tracking-[0.16em] text-[#0475FC] mb-5">
               <ShoppingBag className="h-3.5 w-3.5" />
               <span>MARCATHINKS KITS • TEMPLATE STORE</span>
             </div>
-            <h1 className="fluid-heading text-white">
+            <h1 className="fluid-heading text-[#0A0A0E]">
               WEBSITE TEMPLATES<br />BUILT TO CONVERT
             </h1>
           </div>
 
-          <p className="max-w-lg text-base sm:text-lg leading-relaxed text-white/75">
+          <p className="max-w-lg text-base sm:text-lg leading-relaxed text-[#0A0A0E]/70">
             Agency-grade React, Tailwind, and Cloudflare Workers templates crafted by our senior team.
             Launch yourself in hours—or add our{' '}
             <span className="text-[#EB2B37] font-semibold">72-hour Express Customization</span> and let us brand &amp; deploy it for you.
@@ -168,19 +168,19 @@ export const StorePage: React.FC = () => {
           ].map((perk) => (
             <div
               key={perk.title}
-              className="flex items-start gap-4 rounded-[20px] border border-white/15 bg-[#0C0C0E] p-5"
+              className="flex items-start gap-4 rounded-[22px] border border-black/10 bg-[#F6F7FB] p-5"
             >
               <div
-                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-white"
-                style={{ backgroundColor: `${perk.color}22`, color: perk.color }}
+                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl"
+                style={{ backgroundColor: `${perk.color}18`, color: perk.color }}
               >
                 <perk.icon className="h-5 w-5" />
               </div>
               <div>
-                <h2 className="font-display text-base font-bold uppercase tracking-wide text-white">
+                <h2 className="font-display text-base font-bold uppercase tracking-wide text-[#0A0A0E]">
                   {perk.title}
                 </h2>
-                <p className="mt-1 text-xs sm:text-sm text-white/65 leading-relaxed">{perk.desc}</p>
+                <p className="mt-1 text-xs sm:text-sm text-[#0A0A0E]/65 leading-relaxed">{perk.desc}</p>
               </div>
             </div>
           ))}
@@ -189,7 +189,7 @@ export const StorePage: React.FC = () => {
 
       {/* Filter & Search Bar */}
       <section className="yp-container mb-10">
-        <div className="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4 rounded-[22px] border border-white/15 bg-[#0A0A0D] p-3.5 sm:p-4">
+        <div className="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4 rounded-[22px] border border-black/10 bg-[#F6F7FB] p-3.5 sm:p-4">
           <div className="flex flex-wrap items-center gap-2">
             {CATEGORIES.map((cat) => {
               const active = activeCategory === cat;
@@ -198,10 +198,10 @@ export const StorePage: React.FC = () => {
                   key={cat}
                   type="button"
                   onClick={() => setActiveCategory(cat)}
-                  className={`rounded-full px-4 py-2 text-xs sm:text-sm font-medium transition-all duration-200 cursor-pointer ${
+                  className={`rounded-full px-4 py-2 text-xs sm:text-sm font-semibold transition-all duration-200 cursor-pointer ${
                     active
-                      ? 'bg-white text-black font-semibold'
-                      : 'border border-white/15 text-white/75 hover:border-white/40 hover:text-white'
+                      ? 'bg-[#0A0A0E] text-white'
+                      : 'border border-black/12 bg-white text-[#0A0A0E]/75 hover:border-black/35 hover:text-[#0A0A0E]'
                   }`}
                 >
                   {cat}
@@ -211,13 +211,13 @@ export const StorePage: React.FC = () => {
           </div>
 
           <div className="relative min-w-[230px]">
-            <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-white/45" />
+            <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#0A0A0E]/45" />
             <input
               type="search"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Search templates or stack..."
-              className="w-full rounded-full border border-white/20 bg-black/70 py-2 pl-10 pr-4 text-sm text-white placeholder:text-white/40 focus:border-[#0475FC] focus:outline-none"
+              className="w-full rounded-full border border-black/15 bg-white py-2 pl-10 pr-4 text-sm text-[#0A0A0E] placeholder:text-[#0A0A0E]/40 focus:border-[#0475FC] focus:outline-none"
             />
           </div>
         </div>
@@ -226,8 +226,10 @@ export const StorePage: React.FC = () => {
       {/* Template Product Grid */}
       <section className="yp-container">
         {filtered.length === 0 ? (
-          <div className="rounded-[24px] border border-white/15 bg-[#0C0C0E] p-14 text-center">
-            <p className="font-display text-2xl uppercase text-white">No templates match &ldquo;{query}&rdquo;</p>
+          <div className="rounded-[24px] border border-black/10 bg-[#F6F7FB] p-14 text-center">
+            <p className="font-display text-2xl uppercase text-[#0A0A0E]">
+              No templates match &ldquo;{query}&rdquo;
+            </p>
             <button
               type="button"
               onClick={() => {
@@ -248,12 +250,12 @@ export const StorePage: React.FC = () => {
               return (
                 <article
                   key={tpl.id}
-                  className="group flex flex-col overflow-hidden rounded-[26px] border border-white/20 bg-[#0C0C0E] transition-all duration-300 hover:border-white/45 hover:-translate-y-1"
+                  className="group flex flex-col overflow-hidden rounded-[26px] border border-black/12 bg-white shadow-[0_14px_38px_-18px_rgba(10,12,28,0.14)] transition-all duration-300 hover:border-black/30 hover:-translate-y-1.5 hover:shadow-[0_24px_56px_-18px_rgba(10,12,28,0.22)]"
                 >
                   {/* Visual Studio Mockup Top */}
                   <div
                     onClick={() => openModal(tpl)}
-                    className="relative h-[300px] w-full cursor-pointer overflow-hidden border-b border-white/10"
+                    className="relative h-[300px] w-full cursor-pointer overflow-hidden border-b border-black/10 bg-[#0B0B0E]"
                   >
                     <DeviceMockup
                       accent={tpl.accent}
@@ -263,7 +265,6 @@ export const StorePage: React.FC = () => {
                       compact
                     />
 
-                    {/* Top badges */}
                     <div className="absolute inset-x-4 top-4 z-10 flex items-center justify-between">
                       <span className="rounded-full border border-white/30 bg-black/65 backdrop-blur-md px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.12em] text-white">
                         {tpl.category}
@@ -278,9 +279,8 @@ export const StorePage: React.FC = () => {
                       )}
                     </div>
 
-                    {/* Hover Live Preview Overlay Pill */}
                     <div className="absolute inset-0 z-10 flex items-center justify-center bg-black/45 opacity-0 transition-opacity duration-200 group-hover:opacity-100">
-                      <span className="inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-black shadow-xl">
+                      <span className="inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-[#0A0A0E] shadow-xl">
                         <Eye className="h-4 w-4" />
                         <span>Inspect &amp; License</span>
                       </span>
@@ -291,33 +291,32 @@ export const StorePage: React.FC = () => {
                   <div className="flex flex-1 flex-col justify-between p-6">
                     <div>
                       <div className="flex items-start justify-between gap-3">
-                        <h3 className="font-display text-[28px] leading-none font-bold uppercase text-white">
+                        <h3 className="font-display text-[28px] leading-none font-bold uppercase text-[#0A0A0E]">
                           {tpl.name}
                         </h3>
                         <div className="text-right shrink-0">
-                          <div className="font-display text-[26px] leading-none font-bold text-white">
+                          <div className="font-display text-[26px] leading-none font-bold text-[#0A0A0E]">
                             ${tpl.pricePersonal}
                           </div>
-                          <div className="text-[10px] uppercase tracking-wider text-white/50">
+                          <div className="text-[10px] uppercase tracking-wider text-[#0A0A0E]/50">
                             Starting
                           </div>
                         </div>
                       </div>
 
-                      <p className="mt-2.5 text-sm text-white/70 leading-relaxed">{tpl.tagline}</p>
+                      <p className="mt-2.5 text-sm text-[#0A0A0E]/68 leading-relaxed">{tpl.tagline}</p>
 
-                      {/* Specs Row */}
                       <div className="mt-4 flex flex-wrap items-center gap-2">
-                        <span className="rounded-md bg-white/[0.06] px-2.5 py-1 text-[11px] font-medium text-white/80">
+                        <span className="rounded-md bg-[#F2F4F9] px-2.5 py-1 text-[11px] font-semibold text-[#0A0A0E]/80">
                           {tpl.pagesCount} Pages
                         </span>
-                        <span className="rounded-md bg-white/[0.06] px-2.5 py-1 text-[11px] font-medium text-white/80">
+                        <span className="rounded-md bg-[#F2F4F9] px-2.5 py-1 text-[11px] font-semibold text-[#0A0A0E]/80">
                           {tpl.lighthouseScore}/100 Speed
                         </span>
                         {tpl.stack.slice(0, 2).map((tech) => (
                           <span
                             key={tech}
-                            className="rounded-md border border-white/10 px-2.5 py-1 text-[11px] text-white/60"
+                            className="rounded-md border border-black/10 px-2.5 py-1 text-[11px] text-[#0A0A0E]/60"
                           >
                             {tech}
                           </span>
@@ -325,7 +324,7 @@ export const StorePage: React.FC = () => {
                       </div>
                     </div>
 
-                    <div className="mt-6 flex items-center gap-3 pt-4 border-t border-white/10">
+                    <div className="mt-6 flex items-center gap-3 pt-4 border-t border-black/10">
                       <button
                         type="button"
                         onClick={() => openModal(tpl)}
@@ -338,7 +337,7 @@ export const StorePage: React.FC = () => {
                       <button
                         type="button"
                         onClick={() => openModal(tpl)}
-                        className="rounded-full border border-white/30 px-4 py-2.5 text-xs font-semibold uppercase tracking-wider text-white hover:bg-white hover:text-black transition-colors cursor-pointer"
+                        className="rounded-full border border-black/20 px-4 py-2.5 text-xs font-semibold uppercase tracking-wider text-[#0A0A0E] hover:bg-[#0A0A0E] hover:text-white transition-colors cursor-pointer"
                       >
                         Details
                       </button>
@@ -354,15 +353,15 @@ export const StorePage: React.FC = () => {
       {/* Bottom Upsell Banner: Custom Website Studio (FORGE) */}
       <section className="yp-container mt-20">
         <div
-          className="relative overflow-hidden rounded-[30px] border border-white/25 p-8 sm:p-12 lg:p-14"
+          className="relative overflow-hidden rounded-[30px] border border-black/10 p-8 sm:p-12 lg:p-14 text-white bg-[#090A0E]"
           style={{
             background:
-              'linear-gradient(120deg, rgba(4,117,252,0.18) 0%, rgba(12,12,16,0.96) 50%, rgba(235,43,55,0.2) 100%)',
+              'linear-gradient(120deg, #061A3B 0%, #090A0E 50%, #3A0A12 100%)',
           }}
         >
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-8">
             <div className="max-w-2xl">
-              <span className="inline-block rounded-full border border-[#EB2B37]/60 bg-[#EB2B37]/15 px-3.5 py-1 text-[11px] font-bold uppercase tracking-[0.16em] text-[#FF848C]">
+              <span className="inline-block rounded-full border border-[#EB2B37]/60 bg-[#EB2B37]/20 px-3.5 py-1 text-[11px] font-bold uppercase tracking-[0.16em] text-[#FF8C94]">
                 NEED 100% BESPOKE ENGINEERING?
               </span>
               <h2 className="mt-4 font-display text-[36px] sm:text-[52px] leading-[0.95] font-bold uppercase text-white">
@@ -374,13 +373,16 @@ export const StorePage: React.FC = () => {
               </p>
             </div>
             <div className="flex flex-wrap gap-3">
-              <TransitionLink to="/contact?service=custom-website" className="yp-pill-btn">
+              <TransitionLink
+                to="/contact?service=custom-website"
+                className="yp-pill-btn yp-pill-btn-dark"
+              >
                 <span>REQUEST CUSTOM BUILD</span>
                 <ArrowRight className="h-4 w-4 yp-arrow" />
               </TransitionLink>
               <TransitionLink
                 to="/products/forge"
-                className="yp-pill-btn !border-white/30 hover:!border-white"
+                className="yp-pill-btn yp-pill-btn-dark !border-white/35"
               >
                 <span>EXPLORE FORGE</span>
               </TransitionLink>
@@ -392,15 +394,15 @@ export const StorePage: React.FC = () => {
       {/* Interactive Live Preview & Checkout Drawer Modal */}
       {selectedTemplate && (
         <div
-          className="fixed inset-0 z-[90] flex items-center justify-center bg-black/82 backdrop-blur-md p-3 sm:p-6 overflow-y-auto"
+          className="fixed inset-0 z-[90] flex items-center justify-center bg-black/65 backdrop-blur-md p-3 sm:p-6 overflow-y-auto"
           onClick={closeModal}
         >
           <div
-            className="relative my-auto w-full max-w-[1080px] overflow-hidden rounded-[28px] border border-white/25 bg-[#0A0A0E] shadow-[0_32px_90px_rgba(0,0,0,0.95)]"
+            className="relative my-auto w-full max-w-[1080px] overflow-hidden rounded-[28px] border border-black/15 bg-white text-[#0A0A0E] shadow-[0_32px_90px_rgba(0,0,0,0.35)]"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Top Bar */}
-            <div className="flex items-center justify-between border-b border-white/12 px-5 sm:px-7 py-4">
+            <div className="flex items-center justify-between border-b border-black/10 px-5 sm:px-7 py-4">
               <div className="flex items-center gap-3">
                 <span
                   className="h-3 w-3 rounded-full"
@@ -408,21 +410,21 @@ export const StorePage: React.FC = () => {
                     backgroundColor: selectedTemplate.accent === 'blue' ? '#0475FC' : '#EB2B37',
                   }}
                 />
-                <h3 className="font-display text-2xl sm:text-3xl font-bold uppercase text-white">
+                <h3 className="font-display text-2xl sm:text-3xl font-bold uppercase text-[#0A0A0E]">
                   {selectedTemplate.name}
                 </h3>
-                <span className="hidden sm:inline-block rounded-full border border-white/20 px-3 py-0.5 text-[11px] text-white/70">
+                <span className="hidden sm:inline-block rounded-full border border-black/15 px-3 py-0.5 text-[11px] text-[#0A0A0E]/65">
                   {selectedTemplate.demoDomain}
                 </span>
               </div>
 
               <div className="flex items-center gap-2">
-                <div className="hidden sm:flex items-center rounded-full border border-white/15 bg-black p-1">
+                <div className="hidden sm:flex items-center rounded-full border border-black/12 bg-[#F4F6FB] p-1">
                   <button
                     type="button"
                     onClick={() => setPreviewViewport('desktop')}
                     className={`rounded-full p-1.5 cursor-pointer ${
-                      previewViewport === 'desktop' ? 'bg-white text-black' : 'text-white/60'
+                      previewViewport === 'desktop' ? 'bg-[#0A0A0E] text-white' : 'text-[#0A0A0E]/55'
                     }`}
                     aria-label="Desktop preview"
                   >
@@ -432,7 +434,7 @@ export const StorePage: React.FC = () => {
                     type="button"
                     onClick={() => setPreviewViewport('mobile')}
                     className={`rounded-full p-1.5 cursor-pointer ${
-                      previewViewport === 'mobile' ? 'bg-white text-black' : 'text-white/60'
+                      previewViewport === 'mobile' ? 'bg-[#0A0A0E] text-white' : 'text-[#0A0A0E]/55'
                     }`}
                     aria-label="Mobile preview"
                   >
@@ -444,7 +446,7 @@ export const StorePage: React.FC = () => {
                   type="button"
                   onClick={closeModal}
                   aria-label="Close template modal"
-                  className="flex h-9 w-9 items-center justify-center rounded-full border border-white/25 text-white hover:bg-white hover:text-black transition-colors cursor-pointer"
+                  className="flex h-9 w-9 items-center justify-center rounded-full border border-black/18 text-[#0A0A0E] hover:bg-[#0A0A0E] hover:text-white transition-colors cursor-pointer"
                 >
                   <X className="h-4 w-4" />
                 </button>
@@ -454,8 +456,8 @@ export const StorePage: React.FC = () => {
             {/* Modal Body */}
             <div className="grid grid-cols-1 lg:grid-cols-12 max-h-[82vh] overflow-y-auto">
               {/* Left: Live Visual + Included Features */}
-              <div className="lg:col-span-7 border-b lg:border-b-0 lg:border-r border-white/12 p-5 sm:p-7 space-y-6">
-                <div className="flex justify-center rounded-[20px] border border-white/12 bg-black p-3 overflow-hidden">
+              <div className="lg:col-span-7 border-b lg:border-b-0 lg:border-r border-black/10 p-5 sm:p-7 space-y-6">
+                <div className="flex justify-center rounded-[20px] border border-black/10 bg-[#0B0B0E] p-3 overflow-hidden">
                   <div
                     className={`relative h-[280px] sm:h-[340px] overflow-hidden rounded-[14px] transition-all duration-300 ${
                       previewViewport === 'mobile' ? 'w-[220px] border border-white/25' : 'w-full'
@@ -471,15 +473,15 @@ export const StorePage: React.FC = () => {
                 </div>
 
                 <div>
-                  <h4 className="font-display text-xl font-bold uppercase text-white">
+                  <h4 className="font-display text-xl font-bold uppercase text-[#0A0A0E]">
                     WHAT&apos;S INCLUDED
                   </h4>
-                  <p className="mt-2 text-sm leading-relaxed text-white/75">
+                  <p className="mt-2 text-sm leading-relaxed text-[#0A0A0E]/70">
                     {selectedTemplate.description}
                   </p>
                   <ul className="mt-4 space-y-2.5">
                     {selectedTemplate.highlights.map((h) => (
-                      <li key={h} className="flex items-start gap-2.5 text-sm text-white/85">
+                      <li key={h} className="flex items-start gap-2.5 text-sm text-[#0A0A0E]/85">
                         <Check
                           className="h-4 w-4 shrink-0 mt-0.5"
                           style={{
@@ -493,14 +495,14 @@ export const StorePage: React.FC = () => {
                 </div>
 
                 <div>
-                  <h5 className="text-xs font-semibold uppercase tracking-[0.14em] text-white/50 mb-2.5">
+                  <h5 className="text-xs font-semibold uppercase tracking-[0.14em] text-[#0A0A0E]/50 mb-2.5">
                     Included Pages ({selectedTemplate.pagesCount})
                   </h5>
                   <div className="flex flex-wrap gap-2">
                     {selectedTemplate.includedPages.map((pg) => (
                       <span
                         key={pg}
-                        className="rounded-full border border-white/15 bg-white/[0.04] px-3 py-1 text-xs text-white/75"
+                        className="rounded-full border border-black/12 bg-[#F6F7FB] px-3 py-1 text-xs font-medium text-[#0A0A0E]/75"
                       >
                         {pg}
                       </span>
@@ -510,9 +512,9 @@ export const StorePage: React.FC = () => {
               </div>
 
               {/* Right: License Selector & Instant Order Form */}
-              <div className="lg:col-span-5 p-5 sm:p-7 flex flex-col justify-between bg-[#0E0E13]">
+              <div className="lg:col-span-5 p-5 sm:p-7 flex flex-col justify-between bg-[#F7F8FC]">
                 <div>
-                  <h4 className="font-display text-xl font-bold uppercase text-white">
+                  <h4 className="font-display text-xl font-bold uppercase text-[#0A0A0E]">
                     SELECT LICENSE TIER
                   </h4>
 
@@ -546,15 +548,15 @@ export const StorePage: React.FC = () => {
                           key={tier.key}
                           type="button"
                           onClick={() => setLicense(tier.key)}
-                          className="w-full rounded-2xl border p-3.5 text-left transition-all cursor-pointer"
+                          className="w-full rounded-2xl border p-3.5 text-left transition-all cursor-pointer bg-white"
                           style={{
-                            borderColor: active ? accentHex : 'rgba(255,255,255,0.14)',
-                            backgroundColor: active ? `${accentHex}16` : 'rgba(255,255,255,0.02)',
+                            borderColor: active ? accentHex : 'rgba(10,10,14,0.12)',
+                            boxShadow: active ? `0 8px 24px -10px ${accentHex}55` : undefined,
                           }}
                         >
                           <div className="flex items-center justify-between gap-2">
                             <div className="flex items-center gap-2">
-                              <span className="font-semibold text-sm text-white">{tier.title}</span>
+                              <span className="font-semibold text-sm text-[#0A0A0E]">{tier.title}</span>
                               {tier.tag && (
                                 <span
                                   className="rounded-full px-2 py-0.5 text-[9px] font-bold uppercase text-white"
@@ -564,11 +566,11 @@ export const StorePage: React.FC = () => {
                                 </span>
                               )}
                             </div>
-                            <span className="font-display text-xl font-bold text-white">
+                            <span className="font-display text-xl font-bold text-[#0A0A0E]">
                               ${tier.price}
                             </span>
                           </div>
-                          <p className="mt-1 text-xs text-white/60">{tier.desc}</p>
+                          <p className="mt-1 text-xs text-[#0A0A0E]/60">{tier.desc}</p>
                         </button>
                       );
                     })}
@@ -576,7 +578,7 @@ export const StorePage: React.FC = () => {
 
                   {/* Checkout / Order Request Form */}
                   <form onSubmit={handleOrderSubmit} className="mt-6 space-y-3">
-                    <div className="text-xs font-semibold uppercase tracking-[0.14em] text-white/55">
+                    <div className="text-xs font-semibold uppercase tracking-[0.14em] text-[#0A0A0E]/55">
                       Instant License Delivery Details
                     </div>
                     <input
@@ -585,7 +587,7 @@ export const StorePage: React.FC = () => {
                       value={buyerName}
                       onChange={(e) => setBuyerName(e.target.value)}
                       placeholder="Your full name *"
-                      className="w-full rounded-xl border border-white/20 bg-black/70 px-3.5 py-2.5 text-sm text-white placeholder:text-white/40 focus:border-[#0475FC] focus:outline-none"
+                      className="w-full rounded-xl border border-black/15 bg-white px-3.5 py-2.5 text-sm text-[#0A0A0E] placeholder:text-[#0A0A0E]/40 focus:border-[#0475FC] focus:outline-none"
                     />
                     <input
                       required
@@ -593,22 +595,22 @@ export const StorePage: React.FC = () => {
                       value={buyerEmail}
                       onChange={(e) => setBuyerEmail(e.target.value)}
                       placeholder="Work email for repo & invoice *"
-                      className="w-full rounded-xl border border-white/20 bg-black/70 px-3.5 py-2.5 text-sm text-white placeholder:text-white/40 focus:border-[#0475FC] focus:outline-none"
+                      className="w-full rounded-xl border border-black/15 bg-white px-3.5 py-2.5 text-sm text-[#0A0A0E] placeholder:text-[#0A0A0E]/40 focus:border-[#0475FC] focus:outline-none"
                     />
                     <input
                       type="text"
                       value={buyerBrand}
                       onChange={(e) => setBuyerBrand(e.target.value)}
                       placeholder="Brand / Company name (optional)"
-                      className="w-full rounded-xl border border-white/20 bg-black/70 px-3.5 py-2.5 text-sm text-white placeholder:text-white/40 focus:border-[#0475FC] focus:outline-none"
+                      className="w-full rounded-xl border border-black/15 bg-white px-3.5 py-2.5 text-sm text-[#0A0A0E] placeholder:text-[#0A0A0E]/40 focus:border-[#0475FC] focus:outline-none"
                     />
 
                     {orderResult && (
                       <div
                         className={`rounded-xl border p-3 text-xs leading-relaxed ${
                           orderResult.ok
-                            ? 'border-[#0475FC]/60 bg-[#0475FC]/15 text-white'
-                            : 'border-[#EB2B37]/60 bg-[#EB2B37]/15 text-white'
+                            ? 'border-[#0475FC]/50 bg-[#0475FC]/10 text-[#0A0A0E]'
+                            : 'border-[#EB2B37]/50 bg-[#EB2B37]/10 text-[#0A0A0E]'
                         }`}
                       >
                         {orderResult.message}
@@ -634,7 +636,7 @@ export const StorePage: React.FC = () => {
                   </form>
                 </div>
 
-                <p className="mt-4 text-center text-[11px] text-white/45">
+                <p className="mt-4 text-center text-[11px] text-[#0A0A0E]/50">
                   Processed securely via Marcathinks Cloudflare Edge • Instant GitHub access upon invoice payment.
                 </p>
               </div>

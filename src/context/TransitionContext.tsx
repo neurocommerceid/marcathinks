@@ -70,7 +70,7 @@ export const TransitionProvider: React.FC<{ children: React.ReactNode }> = ({ ch
   return (
     <TransitionContext.Provider value={{ navigateTo, isTransitioning }}>
       {children}
-      {/* Yellow Panther signature 4-column curtain page transition */}
+      {/* 4-column bright-contrast curtain page transition */}
       <div
         aria-hidden="true"
         className="pointer-events-none fixed inset-0 z-[100] grid grid-cols-4 overflow-hidden"
@@ -82,10 +82,10 @@ export const TransitionProvider: React.FC<{ children: React.ReactNode }> = ({ ch
               bannerRefs.current[idx] = el;
             }}
             style={{ transform: 'translateY(-100%)' }}
-            className="relative h-full w-full bg-[#050507] border-r border-white/5 last:border-r-0"
+            className="relative h-full w-full bg-[#0A0A0E] border-r border-white/10 last:border-r-0"
           >
             <div
-              className="absolute bottom-0 inset-x-0 h-[3px]"
+              className="absolute bottom-0 inset-x-0 h-[4px]"
               style={{
                 background: idx < 2 ? '#0475FC' : '#EB2B37',
               }}

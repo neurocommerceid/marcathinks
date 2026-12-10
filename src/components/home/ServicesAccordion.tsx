@@ -1,17 +1,111 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ArrowRight, Minus, Plus } from 'lucide-react';
 import { SERVICES } from '../../data/brandData';
 import { TransitionLink } from '../../context/TransitionContext';
+import { Magnetic } from '../Magnetic';
+
+gsap.registerPlugin(ScrollTrigger);
+
+/**
+ * Exact Yellow Panther Continuous Asymmetrical S-Curve Folder-Tab Silhouette!
+ * Zero flat vertical seam — single smooth cubic-bezier stepped top contour drawn in SVG.
+ */
+const NotchedTabShell: React.FC<{
+  isOpen: boolean;
+  accentHex: string;
+  children: React.ReactNode;
+}> = ({ isOpen, accentHex, children }) => {
+  const strokeColor = isOpen ? accentHex : '#CDD3E2';
+  const fillColor = isOpen ? '#FFFFFF' : '#F6F7FB';
+
+  return (
+    <div
+      className="relative w-full transition-shadow duration-300 rounded-[22px]"
+      style={{
+        boxShadow: isOpen
+          ? `0 24px 60px -24px ${accentHex}38`
+          : '0 4px 16px -8px rgba(10,12,28,0.06)',
+      }}
+    >
+      {/* Top S-Curve Notched Silhouette Header Backdrop (100% Unbroken Vector S-Curve!) */}
+      <div className="relative h-[64px] sm:h-[74px] w-full">
+        <svg
+          viewBox="0 0 1200 74"
+          preserveAspectRatio="none"
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 z-10 h-full w-full overflow-visible"
+        >
+          {/* Filled stepped folder-tab top shape */}
+          <path
+            d="M 1,74 L 1,22 Q 1,1 22,1 L 468,1 C 512,1 522,30 568,30 L 1178,30 Q 1199,30 1199,51 L 1199,74 Z"
+            fill={fillColor}
+            className="transition-colors duration-300"
+          />
+          {/* Crisp unbroken S-curve border contour */}
+          <path
+            d="M 1,74 L 1,22 Q 1,1 22,1 L 468,1 C 512,1 522,30 568,30 L 1178,30 Q 1199,30 1199,51 L 1199,74"
+            fill="none"
+            stroke={strokeColor}
+            strokeWidth={isOpen ? '2' : '1.4'}
+            vectorEffect="non-scaling-stroke"
+            className="transition-colors duration-300"
+          />
+        </svg>
+      </div>
+
+      {/* Main Lower Card Body fused cleanly beneath the S-Curve Header */}
+      <div
+        className="relative z-20 -mt-[1px] rounded-b-[22px] border-x border-b transition-colors duration-300"
+        style={{
+          backgroundColor: fillColor,
+          borderColor: strokeColor,
+          borderWidth: isOpen ? '1.8px' : '1.2px',
+          borderTopWidth: 0,
+        }}
+      >
+        {children}
+      </div>
+    </div>
+  );
+};
 
 export const ServicesAccordion: React.FC = () => {
   const [openId, setOpenId] = useState<string | null>(SERVICES[0].id);
+  const sectionRef = useRef<HTMLElement | null>(null);
+
+  useEffect(() => {
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReduced || !sectionRef.current) return;
+
+    const ctx = gsap.context(() => {
+      gsap.from('.service-tab-row', {
+        y: 30,
+        duration: 0.65,
+        stagger: 0.08,
+        ease: 'power3.out',
+        clearProps: 'transform',
+        scrollTrigger: {
+          trigger: sectionRef.current,
+          start: 'top 92%',
+          once: true,
+        },
+      });
+    }, sectionRef);
+
+    return () => ctx.revert();
+  }, []);
 
   const toggle = (id: string) => {
     setOpenId((prev) => (prev === id ? null : id));
   };
 
   return (
-    <section className="relative bg-black py-16 sm:py-24">
+    <section
+      ref={sectionRef}
+      className="relative bg-white text-[#0A0A0E] py-16 sm:py-24 overflow-hidden"
+    >
       <div className="yp-container space-y-5">
         {SERVICES.map((service) => {
           const isOpen = openId === service.id;
@@ -19,95 +113,64 @@ export const ServicesAccordion: React.FC = () => {
           const accentHex = isBlue ? '#0475FC' : '#EB2B37';
 
           return (
-            <div key={service.id} className="group relative">
-              {/* Signature Yellow Panther Asymmetrical Stepped Folder-Tab Card */}
-              <div className="relative">
-                {/* Top Stepped Notch Bar (Desktop/Tablet) */}
-                <div className="relative flex items-end">
-                  {/* Left Elevated Folder Tab */}
-                  <button
-                    type="button"
-                    onClick={() => toggle(service.id)}
-                    aria-expanded={isOpen}
-                    className="relative z-10 flex w-[68%] sm:w-[48%] lg:w-[44%] items-center justify-between rounded-tl-[20px] rounded-tr-[24px] border-l border-t border-r bg-[#050507] px-6 sm:px-9 pt-6 pb-4 text-left transition-colors duration-250 cursor-pointer"
-                    style={{
-                      borderColor: isOpen ? accentHex : '#38383E',
-                      borderBottomColor: 'transparent',
-                    }}
-                  >
-                    <span
-                      className={`font-display text-[22px] sm:text-[32px] lg:text-[40px] leading-none font-semibold uppercase tracking-wide transition-colors duration-200 ${
-                        isOpen ? 'text-white' : 'text-white/60 group-hover:text-white'
-                      }`}
-                    >
-                      {service.title}
-                    </span>
-                  </button>
-
-                  {/* Right Lower Shoulder with Concave Corner Transition & Toggle */}
-                  <button
-                    type="button"
-                    onClick={() => toggle(service.id)}
-                    aria-label={`${isOpen ? 'Collapse' : 'Expand'} ${service.title}`}
-                    className="relative -ml-[1px] flex h-[48px] sm:h-[56px] flex-1 items-center justify-end rounded-tr-[20px] border-t border-r bg-[#050507] pr-5 sm:pr-8 transition-colors duration-250 cursor-pointer"
-                    style={{
-                      borderColor: isOpen ? accentHex : '#38383E',
-                    }}
-                  >
-                    {/* Smooth concave connector bridge */}
-                    <span
-                      aria-hidden="true"
-                      className="pointer-events-none absolute -left-[1px] bottom-0 h-3 w-3 bg-[#050507]"
-                    />
-                    <span
-                      className="flex h-8 w-8 items-center justify-center rounded-full transition-colors duration-200"
-                      style={{ color: isOpen ? accentHex : '#FFFFFF' }}
-                    >
-                      {isOpen ? (
-                        <Minus className="h-6 w-6 stroke-[2]" />
-                      ) : (
-                        <Plus className="h-6 w-6 stroke-[2]" />
-                      )}
-                    </span>
-                  </button>
-                </div>
-
-                {/* Main Lower Body Container seamlessly connected to the Folder Tab */}
-                <div
-                  className="relative -mt-[1px] rounded-b-[20px] border-x border-b bg-[#050507] transition-colors duration-250"
-                  style={{
-                    borderColor: isOpen ? accentHex : '#38383E',
-                  }}
+            <div key={service.id} className="service-tab-row group relative">
+              <NotchedTabShell isOpen={isOpen} accentHex={accentHex}>
+                {/* Clickable Header Overlay positioned cleanly inside the S-Curve Top Bar */}
+                <button
+                  type="button"
+                  onClick={() => toggle(service.id)}
+                  aria-expanded={isOpen}
+                  className="relative z-30 -mt-[62px] sm:-mt-[72px] flex h-[62px] sm:h-[72px] w-full items-center justify-between bg-transparent px-6 sm:px-9 text-left cursor-pointer"
                 >
-                  {/* Subtle top-left line mask so tab fuses cleanly with body */}
-                  <div
-                    aria-hidden="true"
-                    className="pointer-events-none absolute -top-[2px] left-[1px] h-[4px] w-[calc(68%-2px)] sm:w-[calc(48%-2px)] lg:w-[calc(44%-2px)] bg-[#050507]"
-                  />
+                  <span
+                    className={`font-display text-[22px] sm:text-[32px] lg:text-[40px] leading-none font-bold uppercase tracking-wide transition-colors duration-200 -mt-1 ${
+                      isOpen
+                        ? 'text-[#0A0A0E]'
+                        : 'text-[#0A0A0E]/55 group-hover:text-[#0A0A0E]'
+                    }`}
+                  >
+                    {service.title}
+                  </span>
 
-                  {/* Expandable 2-Column Content (exact Yellow Panther expanded service anatomy) */}
-                  <div className="accordion-panel" data-open={isOpen}>
-                    <div>
-                      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 px-6 sm:px-9 pt-4 pb-8 sm:pb-10 items-center">
-                        {/* Left Column: Description + Deliverables + VIEW WORK CTA */}
-                        <div className="lg:col-span-5 flex flex-col justify-between gap-7">
-                          <div>
-                            <p className="text-[16px] sm:text-[18px] leading-[1.6] font-light text-white/85">
-                              {service.shortDesc}
-                            </p>
-                            <div className="mt-5 flex flex-wrap gap-2">
-                              {service.deliverables.slice(0, 3).map((d) => (
-                                <span
-                                  key={d}
-                                  className="rounded-full border border-white/15 bg-white/[0.03] px-3 py-1 text-[11px] font-medium text-white/70"
-                                >
-                                  {d}
-                                </span>
-                              ))}
-                            </div>
+                  <span
+                    className="mt-5 sm:mt-6 flex h-8 w-8 sm:h-9 sm:w-9 shrink-0 items-center justify-center rounded-full transition-all duration-250"
+                    style={{
+                      color: isOpen ? '#FFFFFF' : '#0A0A0E',
+                      backgroundColor: isOpen ? accentHex : 'transparent',
+                    }}
+                  >
+                    {isOpen ? (
+                      <Minus className="h-5 w-5 stroke-[2.2]" />
+                    ) : (
+                      <Plus className="h-6 w-6 stroke-[2]" />
+                    )}
+                  </span>
+                </button>
+
+                {/* Expandable 2-Column Content */}
+                <div className="accordion-panel" data-open={isOpen}>
+                  <div>
+                    <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 px-6 sm:px-9 pt-3 pb-8 sm:pb-10 items-center">
+                      {/* Left Column: Description + Deliverables + CTA */}
+                      <div className="lg:col-span-5 flex flex-col justify-between gap-7">
+                        <div>
+                          <p className="text-[16px] sm:text-[18px] leading-[1.6] font-normal text-[#0A0A0E]/80">
+                            {service.shortDesc}
+                          </p>
+                          <div className="mt-5 flex flex-wrap gap-2">
+                            {service.deliverables.slice(0, 3).map((d) => (
+                              <span
+                                key={d}
+                                className="rounded-full border border-black/12 bg-[#F4F6FB] px-3 py-1 text-[11px] font-medium text-[#0A0A0E]/75"
+                              >
+                                {d}
+                              </span>
+                            ))}
                           </div>
+                        </div>
 
-                          <div>
+                        <div>
+                          <Magnetic strength={0.2}>
                             <TransitionLink
                               to={service.ctaHref}
                               className="yp-pill-btn !py-3 !px-7"
@@ -115,65 +178,69 @@ export const ServicesAccordion: React.FC = () => {
                               <span>{service.ctaLabel}</span>
                               <ArrowRight className="h-4 w-4 yp-arrow" />
                             </TransitionLink>
-                          </div>
+                          </Magnetic>
                         </div>
+                      </div>
 
-                        {/* Right Column: 3-Column Bento Collage matching Yellow Panther screenshot collage */}
-                        <div className="lg:col-span-7">
-                          <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5 rounded-[18px] border border-white/10 bg-[#0D0D11] p-2.5">
-                            {service.bentoCards.map((card, i) => {
-                              const cardHex = card.accent === 'blue' ? '#0475FC' : '#EB2B37';
-                              return (
-                                <div
-                                  key={`${service.id}-${i}`}
-                                  className="relative h-[108px] sm:h-[124px] overflow-hidden rounded-[12px] border border-white/10 bg-[#141419] p-3 flex flex-col justify-between"
-                                >
-                                  {card.image ? (
-                                    <>
-                                      <img
-                                        src={card.image}
-                                        alt={card.label}
-                                        loading="lazy"
-                                        className="absolute inset-0 h-full w-full object-cover opacity-55"
-                                      />
-                                      <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/45 to-black/25" />
-                                    </>
-                                  ) : (
-                                    <div
-                                      aria-hidden="true"
-                                      className="pointer-events-none absolute -right-5 -top-5 h-20 w-20 rounded-full blur-2xl opacity-35"
-                                      style={{ backgroundColor: cardHex }}
+                      {/* Right Column: High-Contrast Dark Bento Showcase Collage */}
+                      <div className="lg:col-span-7">
+                        <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5 rounded-[20px] border border-black/10 bg-[#0D0E12] p-2.5 shadow-[0_20px_45px_-18px_rgba(10,12,28,0.28)]">
+                          {service.bentoCards.map((card, i) => {
+                            const cardHex = card.accent === 'blue' ? '#0475FC' : '#EB2B37';
+                            return (
+                              <div
+                                key={`${service.id}-${i}`}
+                                style={{
+                                  transitionDelay: isOpen ? `${i * 45}ms` : '0ms',
+                                }}
+                                className={`relative h-[108px] sm:h-[124px] overflow-hidden rounded-[12px] border border-white/10 bg-[#15161C] p-3 flex flex-col justify-between transition-all duration-400 ease-[cubic-bezier(0.23,1,0.32,1)] ${
+                                  isOpen ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-3'
+                                }`}
+                              >
+                                {card.image ? (
+                                  <>
+                                    <img
+                                      src={card.image}
+                                      alt={card.label}
+                                      loading="lazy"
+                                      className="absolute inset-0 h-full w-full object-cover opacity-55"
                                     />
-                                  )}
+                                    <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/45 to-black/25" />
+                                  </>
+                                ) : (
+                                  <div
+                                    aria-hidden="true"
+                                    className="pointer-events-none absolute -right-5 -top-5 h-20 w-20 rounded-full blur-2xl opacity-45"
+                                    style={{ backgroundColor: cardHex }}
+                                  />
+                                )}
 
-                                  <span
-                                    className="relative z-10 inline-flex w-fit rounded-full px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider text-white"
-                                    style={{ backgroundColor: `${cardHex}CC` }}
-                                  >
-                                    {card.tag}
-                                  </span>
+                                <span
+                                  className="relative z-10 inline-flex w-fit rounded-full px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider text-white"
+                                  style={{ backgroundColor: `${cardHex}DD` }}
+                                >
+                                  {card.tag}
+                                </span>
 
-                                  <div className="relative z-10">
-                                    <div className="font-display text-[20px] sm:text-[22px] leading-none font-bold uppercase text-white">
-                                      {card.metric}
-                                    </div>
-                                    <div className="mt-1 text-[10px] font-medium uppercase tracking-wider text-white/65 truncate">
-                                      {card.label}
-                                    </div>
+                                <div className="relative z-10">
+                                  <div className="font-display text-[20px] sm:text-[22px] leading-none font-bold uppercase text-white">
+                                    {card.metric}
+                                  </div>
+                                  <div className="mt-1 text-[10px] font-medium uppercase tracking-wider text-white/70 truncate">
+                                    {card.label}
                                   </div>
                                 </div>
-                              );
-                            })}
-                          </div>
+                              </div>
+                            );
+                          })}
                         </div>
                       </div>
                     </div>
                   </div>
-
-                  {/* Subtle bottom spacing when collapsed */}
-                  {!isOpen && <div className="h-3.5" />}
                 </div>
-              </div>
+
+                {!isOpen && <div className="h-2" />}
+              </NotchedTabShell>
             </div>
           );
         })}

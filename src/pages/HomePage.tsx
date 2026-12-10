@@ -8,7 +8,7 @@ import { AtmosphericCtaAndStandards } from '../components/home/AtmosphericCtaAnd
 
 export const HomePage: React.FC = () => {
   return (
-    <main className="bg-black text-white">
+    <main className="bg-white text-[#0A0A0E]">
       <HeroShowcase />
       <ProductsSection />
       <ServicesPortal />

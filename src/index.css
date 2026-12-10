@@ -6,30 +6,32 @@
   --font-sans: "Outfit", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --color-marca-blue: #0475fc;
   --color-marca-red: #eb2b37;
-  --color-surface: #0c0c0c;
-  --color-surface-2: #161618;
-  --color-border-muted: #5e5e5e;
+  --color-ink: #0a0a0e;
+  --color-surface: #f5f6fa;
+  --color-surface-2: #eceff5;
 }
 
 :root {
   --marca-blue: #0475fc;
   --marca-red: #eb2b37;
+  --ink: #0a0a0e;
+  --surface: #f5f6fa;
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
   --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
 }
 
 html {
-  background-color: #000000;
-  color: #ffffff;
+  background-color: #ffffff;
+  color: #0a0a0e;
   font-family: var(--font-sans);
   scroll-behavior: smooth;
   overflow-x: clip;
 }
 
 body {
-  background-color: #000000;
-  color: #ffffff;
+  background-color: #ffffff;
+  color: #0a0a0e;
   overflow-x: clip;
   margin: 0;
 }
@@ -37,8 +39,8 @@ body {
 /* Yellow Panther signature fluid condensed heading scale */
 .fluid-heading {
   font-family: var(--font-display);
-  font-size: clamp(2.15rem, 6.2vw, 5.7rem);
-  line-height: 0.94;
+  font-size: clamp(2.15rem, 6.2vw, 5.75rem);
+  line-height: 0.92;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: -0.015em;
@@ -46,8 +48,8 @@ body {
 
 .fluid-section-heading {
   font-family: var(--font-display);
-  font-size: clamp(2.4rem, 6.5vw, 5.75rem);
-  line-height: 0.94;
+  font-size: clamp(2.5rem, 6.5vw, 5.8rem);
+  line-height: 0.93;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: -0.01em;
@@ -86,7 +88,7 @@ body {
 
 .menu-link-roll > span {
   display: block;
-  transition: transform 240ms var(--ease-out);
+  transition: transform 260ms var(--ease-out);
   will-change: transform;
 }
 
@@ -97,7 +99,7 @@ body {
   }
 }
 
-/* Outlined pill CTA matching Yellow Panther button rhythm */
+/* Outlined pill CTA matching Yellow Panther button rhythm (Bright Canvas Default) */
 .yp-pill-btn {
   position: relative;
   display: inline-flex;
@@ -105,75 +107,87 @@ body {
   justify-content: center;
   gap: 0.75rem;
   border-radius: 9999px;
-  border: 1px solid rgba(255, 255, 255, 0.85);
-  padding: 0.82rem 1.75rem;
+  border: 1.5px solid #0a0a0e;
+  padding: 0.82rem 1.8rem;
   font-size: 0.875rem;
   font-weight: 600;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
-  color: #ffffff;
+  color: #0a0a0e;
   background-color: transparent;
+  overflow: hidden;
   transition:
-    background-color 220ms var(--ease-out),
-    color 220ms var(--ease-out),
-    border-color 220ms var(--ease-out),
-    transform 160ms var(--ease-out);
+    background-color 240ms var(--ease-out),
+    color 240ms var(--ease-out),
+    border-color 240ms var(--ease-out),
+    transform 180ms var(--ease-out),
+    box-shadow 240ms var(--ease-out);
   cursor: pointer;
 }
 
 .yp-pill-btn:active {
-  transform: scale(0.97);
+  transform: scale(0.96);
 }
 
 @media (hover: hover) and (pointer: fine) {
   .yp-pill-btn:hover {
-    background-color: #ffffff;
-    color: #000000;
-    border-color: #ffffff;
+    background-color: #0a0a0e;
+    color: #ffffff;
+    border-color: #0a0a0e;
+    box-shadow: 0 12px 30px -10px rgba(10, 10, 14, 0.35);
   }
   .yp-pill-btn:hover .yp-arrow {
-    transform: translateX(4px);
+    transform: translateX(5px);
+  }
+}
+
+/* Dark surface variant of pill CTA */
+.yp-pill-btn-dark {
+  border-color: rgba(255, 255, 255, 0.85);
+  color: #ffffff;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .yp-pill-btn-dark:hover {
+    background-color: #ffffff;
+    color: #0a0a0e;
+    border-color: #ffffff;
   }
 }
 
 .yp-arrow {
   display: inline-flex;
-  transition: transform 220ms var(--ease-out);
+  transition: transform 240ms var(--ease-out);
 }
 
-/* Product Card hover dual-accent surface */
-.product-card-blue {
-  background-color: #0c0c0c;
-  border: 1px solid rgba(245, 245, 245, 0.48);
-  transition:
-    border-color 260ms var(--ease-out),
-    transform 260ms var(--ease-out),
-    box-shadow 260ms var(--ease-out);
-}
-
+/* Product Cards on Bright White Canvas with luminous Electric Blue & Crimson Red hover */
+.product-card-blue,
 .product-card-red {
-  background-color: #0c0c0c;
-  border: 1px solid rgba(245, 245, 245, 0.48);
+  background-color: #f6f7fb;
+  border: 1px solid #dde1ec;
   transition:
-    border-color 260ms var(--ease-out),
-    transform 260ms var(--ease-out),
-    box-shadow 260ms var(--ease-out);
+    border-color 280ms var(--ease-out),
+    transform 320ms var(--ease-out),
+    box-shadow 320ms var(--ease-out),
+    background-color 280ms var(--ease-out);
 }
 
 @media (hover: hover) and (pointer: fine) {
   .product-card-blue:hover {
-    border-color: rgba(4, 117, 252, 0.9);
-    transform: translateY(-6px);
-    box-shadow: 0 24px 60px -16px rgba(4, 117, 252, 0.28);
+    border-color: #0475fc;
+    background-color: #ffffff;
+    transform: translateY(-8px);
+    box-shadow: 0 28px 65px -20px rgba(4, 117, 252, 0.25);
   }
   .product-card-red:hover {
-    border-color: rgba(235, 43, 55, 0.9);
-    transform: translateY(-6px);
-    box-shadow: 0 24px 60px -16px rgba(235, 43, 55, 0.28);
+    border-color: #eb2b37;
+    background-color: #ffffff;
+    transform: translateY(-8px);
+    box-shadow: 0 28px 65px -20px rgba(235, 43, 55, 0.25);
   }
 }
 
-/* Marquee continuous linear animations (GPU composited) */
+/* Continuous smooth gliding marquee & showcase animations (GPU composited) */
 @keyframes marquee-left {
   0% {
     transform: translate3d(0, 0, 0);
@@ -192,24 +206,35 @@ body {
   }
 }
 
+.animate-showcase-glide {
+  display: flex;
+  width: max-content;
+  animation: marquee-left 48s linear infinite;
+  will-change: transform;
+}
+
+.showcase-glide-wrap:hover .animate-showcase-glide {
+  animation-play-state: paused;
+}
+
 .animate-marquee-left {
   display: flex;
   width: max-content;
-  animation: marquee-left 34s linear infinite;
+  animation: marquee-left 32s linear infinite;
   will-change: transform;
 }
 
 .animate-marquee-right {
   display: flex;
   width: max-content;
-  animation: marquee-right 38s linear infinite;
+  animation: marquee-right 36s linear infinite;
   will-change: transform;
 }
 
 .animate-footer-ticker {
   display: flex;
   width: max-content;
-  animation: marquee-left 28s linear infinite;
+  animation: marquee-left 26s linear infinite;
   will-change: transform;
 }
 
@@ -219,22 +244,37 @@ body {
   animation-play-state: paused;
 }
 
-/* Atmospheric organic blobs for CTA section */
+/* Atmospheric morphing blobs for bright CTA section */
 @keyframes blob-drift-blue {
   0%, 100% {
-    transform: translate3d(-6%, -4%, 0) scale(1);
+    transform: translate3d(-8%, -5%, 0) scale(1) rotate(0deg);
   }
-  50% {
-    transform: translate3d(8%, 6%, 0) scale(1.12);
+  33% {
+    transform: translate3d(6%, 8%, 0) scale(1.14) rotate(12deg);
+  }
+  66% {
+    transform: translate3d(-3%, 10%, 0) scale(0.95) rotate(-8deg);
   }
 }
 
 @keyframes blob-drift-red {
   0%, 100% {
-    transform: translate3d(6%, 4%, 0) scale(1.04);
+    transform: translate3d(8%, 4%, 0) scale(1.06) rotate(0deg);
+  }
+  33% {
+    transform: translate3d(-7%, -8%, 0) scale(0.94) rotate(-14deg);
+  }
+  66% {
+    transform: translate3d(4%, -10%, 0) scale(1.12) rotate(10deg);
+  }
+}
+
+@keyframes float-pill {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
   }
   50% {
-    transform: translate3d(-8%, -6%, 0) scale(0.94);
+    transform: translate3d(0, -5px, 0);
   }
 }
 
@@ -248,12 +288,17 @@ body {
 }
 
 .animate-blob-blue {
-  animation: blob-drift-blue 14s ease-in-out infinite;
+  animation: blob-drift-blue 13s ease-in-out infinite;
   will-change: transform;
 }
 
 .animate-blob-red {
-  animation: blob-drift-red 16s ease-in-out infinite;
+  animation: blob-drift-red 15s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-float-pill {
+  animation: float-pill 4.5s ease-in-out infinite;
   will-change: transform;
 }
 
@@ -261,21 +306,21 @@ body {
   animation: spin-slow 16s linear infinite;
 }
 
-/* Subtle film grain noise overlay using inline SVG turbulence */
+/* Subtle tactile grain overlay */
 .noise-overlay {
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.45'/%3E%3C/svg%3E");
   background-repeat: repeat;
   background-size: 200px 200px;
 }
 
-/* Accordion smooth height grid */
+/* Smooth accordion height transition */
 .accordion-panel {
   display: grid;
   grid-template-rows: 0fr;
   opacity: 0;
   transition:
-    grid-template-rows 320ms var(--ease-out),
-    opacity 260ms var(--ease-out);
+    grid-template-rows 360ms var(--ease-out),
+    opacity 280ms var(--ease-out);
 }
 
 .accordion-panel[data-open="true"] {
@@ -287,18 +332,18 @@ body {
   overflow: hidden;
 }
 
-/* Scrollbar polish */
+/* Bright clean scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
   height: 8px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #000000;
+  background: #f5f6fa;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #2b2b30;
+  background: #c5cbd8;
   border-radius: 9999px;
 }
 
@@ -311,11 +356,13 @@ body {
   html {
     scroll-behavior: auto;
   }
+  .animate-showcase-glide,
   .animate-marquee-left,
   .animate-marquee-right,
   .animate-footer-ticker,
   .animate-blob-blue,
   .animate-blob-red,
+  .animate-float-pill,
   .animate-spin-slow {
     animation: none !important;
   }

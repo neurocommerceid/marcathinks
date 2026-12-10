@@ -16,16 +16,16 @@ export const PortfolioPage: React.FC = () => {
   }, [filter]);
 
   return (
-    <main className="min-h-screen bg-black text-white pt-32 sm:pt-40 pb-24">
+    <main className="min-h-screen bg-white text-[#0A0A0E] pt-32 sm:pt-40 pb-24">
       <section className="yp-container">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
           <div>
-            <span className="text-xs font-semibold uppercase tracking-[0.2em] text-[#0475FC]">
+            <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#0475FC]">
               SELECTED CASE STUDIES
             </span>
-            <h1 className="fluid-heading mt-3 text-white">OUR PORTFOLIO</h1>
+            <h1 className="fluid-heading mt-3 text-[#0A0A0E]">OUR PORTFOLIO</h1>
           </div>
-          <p className="max-w-lg text-base sm:text-lg text-white/75 leading-relaxed">
+          <p className="max-w-lg text-base sm:text-lg text-[#0A0A0E]/70 leading-relaxed">
             Custom websites, flagship e-commerce stores, ready-to-launch templates, and paid
             acquisition engines built to deliver compounding results.
           </p>
@@ -42,8 +42,8 @@ export const PortfolioPage: React.FC = () => {
                 onClick={() => setFilter(f)}
                 className={`rounded-full px-5 py-2.5 text-xs font-bold uppercase tracking-[0.1em] transition-all cursor-pointer ${
                   active
-                    ? 'bg-white text-black'
-                    : 'border border-white/20 text-white/75 hover:border-white/50 hover:text-white'
+                    ? 'bg-[#0A0A0E] text-white'
+                    : 'border border-black/15 bg-[#F6F7FB] text-[#0A0A0E]/75 hover:border-black/40 hover:text-[#0A0A0E]'
                 }`}
               >
                 {f}
@@ -58,7 +58,7 @@ export const PortfolioPage: React.FC = () => {
             <div
               key={item.id}
               onClick={() => setSelected(item)}
-              className="group relative flex h-[440px] cursor-pointer flex-col justify-between overflow-hidden rounded-[26px] border border-white/15 bg-[#0C0C0E] transition-all duration-300 hover:border-white/40 hover:-translate-y-1"
+              className="group relative flex h-[440px] cursor-pointer flex-col justify-between overflow-hidden rounded-[26px] border border-black/10 bg-[#0B0B0E] shadow-[0_20px_50px_-20px_rgba(10,12,28,0.22)] transition-all duration-300 hover:-translate-y-1.5"
             >
               <div className="absolute inset-0">
                 <DeviceMockup
@@ -73,7 +73,7 @@ export const PortfolioPage: React.FC = () => {
                 <span className="font-display text-sm font-bold tracking-[0.14em] uppercase text-white">
                   {item.uiTheme.brandMark}
                 </span>
-                <span className="text-xs text-white/70">{item.domain}</span>
+                <span className="text-xs text-white/75">{item.domain}</span>
               </div>
 
               <div className="relative z-10 p-6">
@@ -97,14 +97,14 @@ export const PortfolioPage: React.FC = () => {
       {/* Case Study Modal */}
       {selected && (
         <div
-          className="fixed inset-0 z-[90] flex items-center justify-center bg-black/82 backdrop-blur-md p-4 overflow-y-auto"
+          className="fixed inset-0 z-[90] flex items-center justify-center bg-black/65 backdrop-blur-md p-4 overflow-y-auto"
           onClick={() => setSelected(null)}
         >
           <div
-            className="relative my-auto w-full max-w-3xl overflow-hidden rounded-[28px] border border-white/25 bg-[#0B0B0F] shadow-2xl"
+            className="relative my-auto w-full max-w-3xl overflow-hidden rounded-[28px] border border-black/15 bg-white text-[#0A0A0E] shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="relative h-[280px] sm:h-[340px] w-full overflow-hidden border-b border-white/15">
+            <div className="relative h-[280px] sm:h-[340px] w-full overflow-hidden border-b border-black/10 bg-[#0B0B0E]">
               <DeviceMockup
                 accent={selected.accent}
                 image={selected.image}
@@ -130,13 +130,13 @@ export const PortfolioPage: React.FC = () => {
             </div>
 
             <div className="p-6 sm:p-8 space-y-6">
-              <p className="text-base leading-relaxed text-white/80">{selected.summary}</p>
+              <p className="text-base leading-relaxed text-[#0A0A0E]/75">{selected.summary}</p>
 
               <div className="grid grid-cols-3 gap-3">
                 {selected.metrics.map((m) => (
                   <div
                     key={m.label}
-                    className="rounded-2xl border border-white/12 bg-white/[0.03] p-4 text-center"
+                    className="rounded-2xl border border-black/10 bg-[#F6F7FB] p-4 text-center"
                   >
                     <div
                       className="font-display text-2xl sm:text-3xl font-bold"
@@ -144,7 +144,7 @@ export const PortfolioPage: React.FC = () => {
                     >
                       {m.value}
                     </div>
-                    <div className="mt-1 text-xs uppercase tracking-wider text-white/60">
+                    <div className="mt-1 text-xs uppercase tracking-wider text-[#0A0A0E]/55">
                       {m.label}
                     </div>
                   </div>
@@ -152,14 +152,14 @@ export const PortfolioPage: React.FC = () => {
               </div>
 
               <div>
-                <h3 className="text-xs font-semibold uppercase tracking-[0.14em] text-white/50 mb-3">
+                <h3 className="text-xs font-semibold uppercase tracking-[0.14em] text-[#0A0A0E]/50 mb-3">
                   Deliverables
                 </h3>
                 <div className="flex flex-wrap gap-2">
                   {selected.deliverables.map((d) => (
                     <span
                       key={d}
-                      className="rounded-full border border-white/15 px-3.5 py-1.5 text-xs text-white/80"
+                      className="rounded-full border border-black/12 bg-[#F6F7FB] px-3.5 py-1.5 text-xs font-medium text-[#0A0A0E]/80"
                     >
                       {d}
                     </span>
@@ -172,7 +172,7 @@ export const PortfolioPage: React.FC = () => {
                   <TransitionLink
                     to={selected.linkTo}
                     onClick={() => setSelected(null)}
-                    className="yp-pill-btn !bg-[#0475FC] !border-[#0475FC] hover:!bg-white hover:!text-black"
+                    className="yp-pill-btn !bg-[#0475FC] !border-[#0475FC] !text-white hover:!bg-[#0A0A0E] hover:!border-[#0A0A0E]"
                   >
                     <span>BUY THIS TEMPLATE (${selected.price})</span>
                     <ArrowRight className="h-4 w-4 yp-arrow" />

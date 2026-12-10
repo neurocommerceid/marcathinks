@@ -15,8 +15,8 @@ const ContactPage = lazy(() => import('./pages/ContactPage').then((m) => ({ defa
 const LegalPage = lazy(() => import('./pages/LegalPage').then((m) => ({ default: m.LegalPage })));
 
 const RouteFallback = () => (
-  <div className="min-h-screen bg-black flex items-center justify-center">
-    <div className="h-8 w-8 rounded-full border-2 border-white/20 border-t-[#0475FC] animate-spin" />
+  <div className="min-h-screen bg-white flex items-center justify-center">
+    <div className="h-8 w-8 rounded-full border-2 border-black/15 border-t-[#0475FC] animate-spin" />
   </div>
 );
 
@@ -24,7 +24,7 @@ export function App() {
   return (
     <BrowserRouter>
       <TransitionProvider>
-        <div className="min-h-screen w-full max-w-[100vw] overflow-x-clip bg-black text-white flex flex-col">
+        <div className="min-h-screen w-full max-w-[100vw] overflow-x-clip bg-white text-[#0A0A0E] flex flex-col">
           <Navbar />
           <div className="flex-1">
             <Suspense fallback={<RouteFallback />}>

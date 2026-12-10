@@ -15,13 +15,13 @@ export const BlogsPage: React.FC = () => {
   }, [cat]);
 
   return (
-    <main className="min-h-screen bg-black text-white pt-32 sm:pt-40 pb-24">
+    <main className="min-h-screen bg-white text-[#0A0A0E] pt-32 sm:pt-40 pb-24">
       <section className="yp-container">
-        <span className="text-xs font-semibold uppercase tracking-[0.2em] text-[#EB2B37]">
+        <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#EB2B37]">
           MARCATHINKS JOURNAL
         </span>
-        <h1 className="fluid-heading mt-3 text-white">BLOGS &amp; ARTICLES</h1>
-        <p className="mt-4 max-w-2xl text-base sm:text-lg text-white/75 leading-relaxed">
+        <h1 className="fluid-heading mt-3 text-[#0A0A0E]">BLOGS &amp; ARTICLES</h1>
+        <p className="mt-4 max-w-2xl text-base sm:text-lg text-[#0A0A0E]/70 leading-relaxed">
           Sharp thinking on website architecture, conversion templates, brand positioning, and
           profitable customer acquisition.
         </p>
@@ -34,8 +34,8 @@ export const BlogsPage: React.FC = () => {
               onClick={() => setCat(c)}
               className={`rounded-full px-5 py-2 text-xs font-bold uppercase tracking-wider transition-all cursor-pointer ${
                 cat === c
-                  ? 'bg-white text-black'
-                  : 'border border-white/20 text-white/75 hover:border-white/50 hover:text-white'
+                  ? 'bg-[#0A0A0E] text-white'
+                  : 'border border-black/15 bg-[#F6F7FB] text-[#0A0A0E]/75 hover:border-black/40 hover:text-[#0A0A0E]'
               }`}
             >
               {c}
@@ -50,7 +50,7 @@ export const BlogsPage: React.FC = () => {
               <article
                 key={article.slug}
                 onClick={() => setReading(article)}
-                className="group flex cursor-pointer flex-col justify-between rounded-[26px] border border-white/18 bg-[#0C0C0E] p-7 sm:p-9 transition-all duration-300 hover:border-white/45 hover:-translate-y-1"
+                className="group flex cursor-pointer flex-col justify-between rounded-[26px] border border-black/10 bg-[#F6F7FB] p-7 sm:p-9 transition-all duration-300 hover:bg-white hover:border-black/30 hover:-translate-y-1 hover:shadow-[0_20px_50px_-20px_rgba(10,12,28,0.16)]"
               >
                 <div>
                   <div className="flex items-center justify-between gap-3 mb-5">
@@ -60,23 +60,23 @@ export const BlogsPage: React.FC = () => {
                     >
                       {article.category}
                     </span>
-                    <span className="inline-flex items-center gap-1.5 text-xs text-white/55">
+                    <span className="inline-flex items-center gap-1.5 text-xs text-[#0A0A0E]/55">
                       <Clock className="h-3.5 w-3.5" />
                       {article.readTime} • {article.date}
                     </span>
                   </div>
 
-                  <h2 className="font-display text-2xl sm:text-3xl font-bold uppercase leading-[1.05] text-white group-hover:text-white">
+                  <h2 className="font-display text-2xl sm:text-3xl font-bold uppercase leading-[1.05] text-[#0A0A0E]">
                     {article.title}
                   </h2>
-                  <p className="mt-4 text-sm sm:text-base leading-relaxed text-white/70">
+                  <p className="mt-4 text-sm sm:text-base leading-relaxed text-[#0A0A0E]/68">
                     {article.excerpt}
                   </p>
                 </div>
 
-                <div className="mt-8 flex items-center justify-between border-t border-white/10 pt-5">
-                  <span className="text-xs text-white/50">{article.author}</span>
-                  <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-white group-hover:translate-x-1 transition-transform">
+                <div className="mt-8 flex items-center justify-between border-t border-black/10 pt-5">
+                  <span className="text-xs text-[#0A0A0E]/50">{article.author}</span>
+                  <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#0A0A0E] group-hover:translate-x-1 transition-transform">
                     <span>Read Article</span>
                     <ArrowRight className="h-4 w-4" style={{ color: accentHex }} />
                   </span>
@@ -90,11 +90,11 @@ export const BlogsPage: React.FC = () => {
       {/* Readable Full Article Modal */}
       {reading && (
         <div
-          className="fixed inset-0 z-[90] flex items-center justify-center bg-black/84 backdrop-blur-md p-4 overflow-y-auto"
+          className="fixed inset-0 z-[90] flex items-center justify-center bg-black/65 backdrop-blur-md p-4 overflow-y-auto"
           onClick={() => setReading(null)}
         >
           <div
-            className="relative my-auto w-full max-w-3xl max-h-[85vh] overflow-y-auto rounded-[28px] border border-white/25 bg-[#0B0B0F] p-7 sm:p-10 shadow-2xl"
+            className="relative my-auto w-full max-w-3xl max-h-[85vh] overflow-y-auto rounded-[28px] border border-black/15 bg-white text-[#0A0A0E] p-7 sm:p-10 shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center justify-between gap-4 mb-6">
@@ -110,38 +110,38 @@ export const BlogsPage: React.FC = () => {
                 type="button"
                 onClick={() => setReading(null)}
                 aria-label="Close article"
-                className="flex h-9 w-9 items-center justify-center rounded-full border border-white/25 text-white hover:bg-white hover:text-black cursor-pointer"
+                className="flex h-9 w-9 items-center justify-center rounded-full border border-black/20 text-[#0A0A0E] hover:bg-[#0A0A0E] hover:text-white cursor-pointer"
               >
                 <X className="h-4 w-4" />
               </button>
             </div>
 
-            <h2 className="font-display text-3xl sm:text-5xl font-bold uppercase leading-[0.98] text-white">
+            <h2 className="font-display text-3xl sm:text-5xl font-bold uppercase leading-[0.98] text-[#0A0A0E]">
               {reading.title}
             </h2>
-            <p className="mt-3 text-sm text-white/55">
+            <p className="mt-3 text-sm text-[#0A0A0E]/55">
               By {reading.author} • {reading.date}
             </p>
-            <p className="mt-6 text-lg leading-relaxed text-white/85 border-l-2 border-[#0475FC] pl-4">
+            <p className="mt-6 text-lg leading-relaxed text-[#0A0A0E]/85 border-l-3 border-[#0475FC] pl-4">
               {reading.excerpt}
             </p>
 
             <div className="mt-8 space-y-6">
               {reading.sections.map((sec) => (
                 <div key={sec.heading}>
-                  <h3 className="font-display text-2xl font-bold uppercase text-white">
+                  <h3 className="font-display text-2xl font-bold uppercase text-[#0A0A0E]">
                     {sec.heading}
                   </h3>
-                  <p className="mt-2 text-base leading-relaxed text-white/75">{sec.body}</p>
+                  <p className="mt-2 text-base leading-relaxed text-[#0A0A0E]/75">{sec.body}</p>
                 </div>
               ))}
             </div>
 
-            <div className="mt-10 pt-6 border-t border-white/15 flex flex-wrap gap-3">
+            <div className="mt-10 pt-6 border-t border-black/12 flex flex-wrap gap-3">
               <TransitionLink
                 to="/store"
                 onClick={() => setReading(null)}
-                className="yp-pill-btn !bg-[#0475FC] !border-[#0475FC] hover:!bg-white hover:!text-black"
+                className="yp-pill-btn !bg-[#0475FC] !border-[#0475FC] !text-white hover:!bg-[#0A0A0E] hover:!border-[#0A0A0E]"
               >
                 <span>BROWSE TEMPLATE STORE</span>
                 <ArrowRight className="h-4 w-4 yp-arrow" />

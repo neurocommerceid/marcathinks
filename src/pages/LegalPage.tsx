@@ -8,21 +8,21 @@ export const LegalPage: React.FC<LegalPageProps> = ({ mode }) => {
   const isPrivacy = mode === 'privacy';
 
   return (
-    <main className="min-h-screen bg-black text-white pt-32 sm:pt-40 pb-24">
+    <main className="min-h-screen bg-white text-[#0A0A0E] pt-32 sm:pt-40 pb-24">
       <section className="yp-container max-w-4xl">
-        <span className="text-xs font-semibold uppercase tracking-[0.2em] text-[#0475FC]">
+        <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#0475FC]">
           LEGAL DOCUMENTATION
         </span>
-        <h1 className="fluid-heading mt-3 text-white">
+        <h1 className="fluid-heading mt-3 text-[#0A0A0E]">
           {isPrivacy ? 'PRIVACY POLICY' : 'TERMS & CONDITIONS'}
         </h1>
-        <p className="mt-4 text-sm text-white/55">Last Updated: December 2026 • Marcathinks Studio</p>
+        <p className="mt-4 text-sm text-[#0A0A0E]/55">Last Updated: December 2026 • Marcathinks Studio</p>
 
-        <div className="mt-10 space-y-8 text-base leading-relaxed text-white/75">
+        <div className="mt-10 space-y-8 text-base leading-relaxed text-[#0A0A0E]/75">
           {isPrivacy ? (
             <>
               <div>
-                <h2 className="font-display text-2xl font-bold uppercase text-white mb-2">
+                <h2 className="font-display text-2xl font-bold uppercase text-[#0A0A0E] mb-2">
                   1. Information We Collect
                 </h2>
                 <p>
@@ -33,7 +33,7 @@ export const LegalPage: React.FC<LegalPageProps> = ({ mode }) => {
                 </p>
               </div>
               <div>
-                <h2 className="font-display text-2xl font-bold uppercase text-white mb-2">
+                <h2 className="font-display text-2xl font-bold uppercase text-[#0A0A0E] mb-2">
                   2. Edge Infrastructure &amp; Security
                 </h2>
                 <p>
@@ -42,7 +42,7 @@ export const LegalPage: React.FC<LegalPageProps> = ({ mode }) => {
                 </p>
               </div>
               <div>
-                <h2 className="font-display text-2xl font-bold uppercase text-white mb-2">
+                <h2 className="font-display text-2xl font-bold uppercase text-[#0A0A0E] mb-2">
                   3. Contact &amp; Data Requests
                 </h2>
                 <p>
@@ -57,7 +57,7 @@ export const LegalPage: React.FC<LegalPageProps> = ({ mode }) => {
           ) : (
             <>
               <div>
-                <h2 className="font-display text-2xl font-bold uppercase text-white mb-2">
+                <h2 className="font-display text-2xl font-bold uppercase text-[#0A0A0E] mb-2">
                   1. Website Template Licenses (KITS)
                 </h2>
                 <p>
@@ -68,7 +68,7 @@ export const LegalPage: React.FC<LegalPageProps> = ({ mode }) => {
                 </p>
               </div>
               <div>
-                <h2 className="font-display text-2xl font-bold uppercase text-white mb-2">
+                <h2 className="font-display text-2xl font-bold uppercase text-[#0A0A0E] mb-2">
                   2. Custom Studio Engagements (FORGE, MARK, PULSE)
                 </h2>
                 <p>
