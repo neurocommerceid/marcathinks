@@ -15,8 +15,9 @@ gsap.registerPlugin(ScrollTrigger);
 const NotchedTabShell: React.FC<{
   isOpen: boolean;
   accentHex: string;
+  header: React.ReactNode;
   children: React.ReactNode;
-}> = ({ isOpen, accentHex, children }) => {
+}> = ({ isOpen, accentHex, header, children }) => {
   const strokeColor = isOpen ? accentHex : '#CDD3E2';
   const fillColor = isOpen ? '#FFFFFF' : '#F6F7FB';
 
@@ -29,23 +30,23 @@ const NotchedTabShell: React.FC<{
           : '0 4px 16px -8px rgba(10,12,28,0.06)',
       }}
     >
-      {/* Top S-Curve Notched Silhouette Header Backdrop (100% Unbroken Vector S-Curve!) */}
-      <div className="relative h-[64px] sm:h-[74px] w-full">
+      {/* Top S-Curve Notched Silhouette Header (100% Unbroken Vector S-Curve!) */}
+      <div className="relative h-[74px] sm:h-[84px] w-full">
         <svg
-          viewBox="0 0 1200 74"
+          viewBox="0 0 1200 84"
           preserveAspectRatio="none"
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 z-10 h-full w-full overflow-visible"
         >
           {/* Filled stepped folder-tab top shape */}
           <path
-            d="M 1,74 L 1,22 Q 1,1 22,1 L 468,1 C 512,1 522,30 568,30 L 1178,30 Q 1199,30 1199,51 L 1199,74 Z"
+            d="M 1,84 L 1,22 Q 1,1 22,1 L 468,1 C 516,1 524,36 574,36 L 1178,36 Q 1199,36 1199,57 L 1199,84 Z"
             fill={fillColor}
             className="transition-colors duration-300"
           />
           {/* Crisp unbroken S-curve border contour */}
           <path
-            d="M 1,74 L 1,22 Q 1,1 22,1 L 468,1 C 512,1 522,30 568,30 L 1178,30 Q 1199,30 1199,51 L 1199,74"
+            d="M 1,84 L 1,22 Q 1,1 22,1 L 468,1 C 516,1 524,36 574,36 L 1178,36 Q 1199,36 1199,57 L 1199,84"
             fill="none"
             stroke={strokeColor}
             strokeWidth={isOpen ? '2' : '1.4'}
@@ -53,11 +54,12 @@ const NotchedTabShell: React.FC<{
             className="transition-colors duration-300"
           />
         </svg>
+        <div className="relative z-20 h-full w-full">{header}</div>
       </div>
 
       {/* Main Lower Card Body fused cleanly beneath the S-Curve Header */}
       <div
-        className="relative z-20 -mt-[1px] rounded-b-[22px] border-x border-b transition-colors duration-300"
+        className="relative z-10 -mt-[1px] rounded-b-[22px] border-x border-b transition-colors duration-300"
         style={{
           backgroundColor: fillColor,
           borderColor: strokeColor,
@@ -114,39 +116,42 @@ export const ServicesAccordion: React.FC = () => {
 
           return (
             <div key={service.id} className="service-tab-row group relative">
-              <NotchedTabShell isOpen={isOpen} accentHex={accentHex}>
-                {/* Clickable Header Overlay positioned cleanly inside the S-Curve Top Bar */}
-                <button
-                  type="button"
-                  onClick={() => toggle(service.id)}
-                  aria-expanded={isOpen}
-                  className="relative z-30 -mt-[62px] sm:-mt-[72px] flex h-[62px] sm:h-[72px] w-full items-center justify-between bg-transparent px-6 sm:px-9 text-left cursor-pointer"
-                >
-                  <span
-                    className={`font-display text-[22px] sm:text-[32px] lg:text-[40px] leading-none font-bold uppercase tracking-wide transition-colors duration-200 -mt-1 ${
-                      isOpen
-                        ? 'text-[#0A0A0E]'
-                        : 'text-[#0A0A0E]/55 group-hover:text-[#0A0A0E]'
-                    }`}
+              <NotchedTabShell
+                isOpen={isOpen}
+                accentHex={accentHex}
+                header={
+                  <button
+                    type="button"
+                    onClick={() => toggle(service.id)}
+                    aria-expanded={isOpen}
+                    className="flex h-full w-full items-center justify-between bg-transparent px-6 sm:px-9 text-left cursor-pointer"
                   >
-                    {service.title}
-                  </span>
+                    <span
+                      className={`font-display text-[22px] sm:text-[32px] lg:text-[40px] leading-none font-bold uppercase tracking-wide transition-colors duration-200 -mt-1 ${
+                        isOpen
+                          ? 'text-[#0A0A0E]'
+                          : 'text-[#0A0A0E]/55 group-hover:text-[#0A0A0E]'
+                      }`}
+                    >
+                      {service.title}
+                    </span>
 
-                  <span
-                    className="mt-5 sm:mt-6 flex h-8 w-8 sm:h-9 sm:w-9 shrink-0 items-center justify-center rounded-full transition-all duration-250"
-                    style={{
-                      color: isOpen ? '#FFFFFF' : '#0A0A0E',
-                      backgroundColor: isOpen ? accentHex : 'transparent',
-                    }}
-                  >
-                    {isOpen ? (
-                      <Minus className="h-5 w-5 stroke-[2.2]" />
-                    ) : (
-                      <Plus className="h-6 w-6 stroke-[2]" />
-                    )}
-                  </span>
-                </button>
-
+                    <span
+                      className="mt-7 sm:mt-8 flex h-8 w-8 sm:h-9 sm:w-9 shrink-0 items-center justify-center rounded-full transition-all duration-250"
+                      style={{
+                        color: isOpen ? '#FFFFFF' : '#0A0A0E',
+                        backgroundColor: isOpen ? accentHex : 'transparent',
+                      }}
+                    >
+                      {isOpen ? (
+                        <Minus className="h-5 w-5 stroke-[2.2]" />
+                      ) : (
+                        <Plus className="h-6 w-6 stroke-[2]" />
+                      )}
+                    </span>
+                  </button>
+                }
+              >
                 {/* Expandable 2-Column Content */}
                 <div className="accordion-panel" data-open={isOpen}>
                   <div>
